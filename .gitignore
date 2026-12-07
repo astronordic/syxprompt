@@ -1,4 +1,9 @@
+bin/
+obj/
 dist/
-*.config.json
-
 graphify-out/
+.vs/
+.idea/
+*.user
+.DS_Store
+syxprompt.config.json

@@ -1,0 +1,184 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SyxPrompt.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <FontFamily x:Key="Mono">Cascadia Mono, Consolas, Menlo, SF Mono, DejaVu Sans Mono, Liberation Mono</FontFamily>
+    <SolidColorBrush x:Key="Accent" Color="#E07A5F"/>
+
+    <!-- Line icons drawn on a 24x24 grid, stroked with Path.ic -->
+    <StreamGeometry x:Key="IcBolt">M13,2 L4,14 H11 L10,22 L20,10 H13 Z</StreamGeometry>
+    <StreamGeometry x:Key="IcFile">M6,3 H13 L18,8 V21 H6 Z M13,3 V8 H18</StreamGeometry>
+    <StreamGeometry x:Key="IcEdit">M4,20 V16 L15,5 L19,9 L8,20 Z M13,7 L17,11</StreamGeometry>
+    <StreamGeometry x:Key="IcSearch">M10,4 A6,6 0 1 1 9.99,4 Z M14.5,14.5 L20,20</StreamGeometry>
+    <StreamGeometry x:Key="IcFolder">M3,6 H9 L11,8 H21 V19 H3 Z</StreamGeometry>
+    <StreamGeometry x:Key="IcCopy">M9,9 H20 V20 H9 Z M5,15 V4 H16</StreamGeometry>
+    <StreamGeometry x:Key="IcWarn">M12,3 L22,20 H2 Z M12,9 V14 M12,17 V17.5</StreamGeometry>
+    <StreamGeometry x:Key="IcArrow">M4,12 H19 M13,6 L19,12 L13,18</StreamGeometry>
+    <StreamGeometry x:Key="IcClock">M12,4 A8,8 0 1 1 11.99,4 Z M12,8 V12 L15,14</StreamGeometry>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme/>
+
+    <Style Selector="Path.ic">
+      <Setter Property="Stroke" Value="#E4E4E7"/>
+      <Setter Property="StrokeThickness" Value="1.7"/>
+      <Setter Property="StrokeLineCap" Value="Round"/>
+      <Setter Property="StrokeJoin" Value="Round"/>
+      <Setter Property="Stretch" Value="Uniform"/>
+      <Setter Property="Width" Value="14"/>
+      <Setter Property="Height" Value="14"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="TextBlock.section">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#8B8A94"/>
+      <Setter Property="Margin" Value="2,18,0,8"/>
+    </Style>
+
+    <!-- secondary button -->
+    <Style Selector="Button.ghost">
+      <Setter Property="Foreground" Value="#E4E4E7"/>
+      <Setter Property="Background" Value="#211F28"/>
+      <Setter Property="BorderBrush" Value="#2E2B37"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="11"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Padding" Value="14,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#2D2A36"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Accent}"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+    </Style>
+    <Style Selector="Button.chip">
+      <Setter Property="FontSize" Value="11.5"/>
+      <Setter Property="Padding" Value="11,5"/>
+      <Setter Property="Margin" Value="0,0,6,6"/>
+      <Setter Property="Foreground" Value="#C4C3CC"/>
+    </Style>
+
+    <!-- primary button -->
+    <Style Selector="Button.primary">
+      <Setter Property="Height" Value="56"/>
+      <Setter Property="CornerRadius" Value="18"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Background">
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+          <GradientStop Color="#F29A7A" Offset="0"/>
+          <GradientStop Color="#DD6E4A" Offset="0.55"/>
+          <GradientStop Color="#B9502F" Offset="1"/>
+        </LinearGradientBrush>
+      </Setter>
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background">
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+          <GradientStop Color="#F5AA8D" Offset="0"/>
+          <GradientStop Color="#E57B57" Offset="0.55"/>
+          <GradientStop Color="#C55C3A" Offset="1"/>
+        </LinearGradientBrush>
+      </Setter>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <!-- model card -->
+    <Style Selector="RadioButton.card">
+      <Setter Property="Margin" Value="4"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="b" CornerRadius="16" BorderThickness="1.5" Padding="14,12"
+                  Background="#18171D" BorderBrush="#2A2832">
+            <Border.Transitions>
+              <Transitions>
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.18"/>
+                <BrushTransition Property="Background" Duration="0:0:0.18"/>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18"/>
+              </Transitions>
+            </Border.Transitions>
+            <Grid>
+              <ContentPresenter Content="{TemplateBinding Content}" Margin="0,0,10,0"/>
+              <Ellipse Name="dot" Width="8" Height="8" Fill="{StaticResource Accent}" Opacity="0"
+                       HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,-4,0"/>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="RadioButton.card:pointerover /template/ Border#b">
+      <Setter Property="RenderTransform" Value="scale(1.03)"/>
+      <Setter Property="BorderBrush" Value="#4A4653"/>
+    </Style>
+    <Style Selector="RadioButton.card:checked /template/ Border#b">
+      <Setter Property="BorderBrush" Value="{StaticResource Accent}"/>
+      <Setter Property="Background" Value="#271C19"/>
+    </Style>
+    <Style Selector="RadioButton.card:checked /template/ Ellipse#dot">
+      <Setter Property="Opacity" Value="1"/>
+    </Style>
+    <Style Selector="RadioButton.card:focus-visible /template/ Border#b">
+      <Setter Property="BorderBrush" Value="#F4F4F5"/>
+    </Style>
+
+    <!-- segmented control -->
+    <Style Selector="RadioButton.seg">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="Foreground" Value="#8B8A94"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="b" CornerRadius="10" Padding="10,9" Background="Transparent">
+            <Border.Transitions>
+              <Transitions><BrushTransition Property="Background" Duration="0:0:0.18"/></Transitions>
+            </Border.Transitions>
+            <TextBlock Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                       FontSize="12.5" FontWeight="SemiBold" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="RadioButton.seg:pointerover"><Setter Property="Foreground" Value="#D4D4D8"/></Style>
+    <Style Selector="RadioButton.seg:checked"><Setter Property="Foreground" Value="White"/></Style>
+    <Style Selector="RadioButton.seg:checked /template/ Border#b">
+      <Setter Property="Background" Value="{StaticResource Accent}"/>
+    </Style>
+    <Style Selector="RadioButton.seg:focus-visible /template/ Border#b">
+      <Setter Property="BorderBrush" Value="#F4F4F5"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+    </Style>
+
+    <!-- text field -->
+    <Style Selector="TextBox.field">
+      <Setter Property="Foreground" Value="#F4F4F5"/>
+      <Setter Property="Background" Value="#131217"/>
+      <Setter Property="BorderBrush" Value="#2A2832"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="Padding" Value="12,9"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="CaretBrush" Value="{StaticResource Accent}"/>
+      <Setter Property="SelectionBrush" Value="#99E07A5F"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="TextBox.field:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#16151B"/>
+      <Setter Property="BorderBrush" Value="#3A3743"/>
+    </Style>
+    <Style Selector="TextBox.field:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#131217"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Accent}"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+    </Style>
+  </Application.Styles>
+</Application>

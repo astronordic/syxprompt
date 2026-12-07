@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SyxPrompt/SyxPrompt.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SyxPrompt.Tests/SyxPrompt.Tests.csproj" />
+  </Folder>
+</Solution>

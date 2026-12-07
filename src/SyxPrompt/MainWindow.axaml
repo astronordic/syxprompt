@@ -1,0 +1,159 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SyxPrompt.MainWindow"
+        Title="SyxPrompt" Icon="/Assets/icon.ico"
+        Width="640" SizeToContent="Height" MinWidth="430" MinHeight="480"
+        WindowStartupLocation="CenterScreen" DragDrop.AllowDrop="True"
+        Foreground="#F4F4F5">
+  <Window.Background>
+    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#17161C" Offset="0"/>
+      <GradientStop Color="#0E0D12" Offset="1"/>
+    </LinearGradientBrush>
+  </Window.Background>
+
+  <Grid>
+    <!-- decorative glow -->
+    <Ellipse Width="360" Height="240" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-40,-40,0" IsHitTestVisible="False">
+      <Ellipse.Fill>
+        <RadialGradientBrush>
+          <GradientStop Color="#38E07A5F" Offset="0"/>
+          <GradientStop Color="#00E07A5F" Offset="1"/>
+        </RadialGradientBrush>
+      </Ellipse.Fill>
+    </Ellipse>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+      <!-- header -->
+      <StackPanel Orientation="Horizontal" Margin="28,22,22,4">
+        <Border Width="44" Height="44" CornerRadius="14">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+              <GradientStop Color="#F29A7A" Offset="0"/>
+              <GradientStop Color="#B9502F" Offset="1"/>
+            </LinearGradientBrush>
+          </Border.Background>
+          <Path Classes="ic" Data="{StaticResource IcBolt}" Fill="White" Stroke="White" StrokeThickness="1" Width="18" Height="18" HorizontalAlignment="Center"/>
+        </Border>
+        <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+          <TextBlock Text="SyxPrompt" FontSize="21" FontWeight="Bold"/>
+          <TextBlock x:Name="Subtitle" Text="Claude Code com o seu system prompt" FontSize="12" Foreground="#8B8A94" Margin="0,1,0,0"/>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- scrollable content -->
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="28,0,28,0">
+        <StackPanel>
+          <!-- warning: claude not found -->
+          <Border x:Name="Warn" IsVisible="False" CornerRadius="12" Background="#2A1416" BorderBrush="#6B2A33" BorderThickness="1" Padding="14,10" Margin="0,14,0,0">
+            <Grid ColumnDefinitions="Auto,*">
+              <Path Classes="ic" Data="{StaticResource IcWarn}" Stroke="#FCA5A5"/>
+              <TextBlock x:Name="WarnText" Grid.Column="1" Foreground="#FCA5A5" FontSize="12" Margin="10,0,0,0" TextWrapping="Wrap" VerticalAlignment="Center"/>
+            </Grid>
+          </Border>
+
+          <!-- system prompt -->
+          <TextBlock Text="SYSTEM PROMPT" Classes="section"/>
+          <Border x:Name="Drop" Cursor="Hand" CornerRadius="18" BorderThickness="1.5" BorderBrush="#38353F" Background="#121116" Padding="16">
+            <StackPanel>
+              <Grid ColumnDefinitions="Auto,*,Auto">
+                <Border x:Name="FileIconBox" Width="46" Height="46" CornerRadius="14" Background="#221F27">
+                  <Path x:Name="FileIcon" Classes="ic" Data="{StaticResource IcFile}" Stroke="#8B8A94" Width="18" Height="18" HorizontalAlignment="Center"/>
+                </Border>
+                <StackPanel Grid.Column="1" Margin="14,0,10,0" VerticalAlignment="Center">
+                  <TextBlock x:Name="FileName" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock x:Name="FileInfo" FontSize="11.5" Foreground="#8B8A94" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                  <Button x:Name="BtnEdit" Classes="ghost" Margin="0,0,6,0" ToolTip.Tip="Editar arquivo" AutomationProperties.Name="Editar arquivo">
+                    <Path Classes="ic" Data="{StaticResource IcEdit}"/>
+                  </Button>
+                  <Button x:Name="BtnBrowse" Classes="ghost" ToolTip.Tip="Procurar arquivo (Ctrl+O)" AutomationProperties.Name="Procurar arquivo">
+                    <StackPanel Orientation="Horizontal">
+                      <Path Classes="ic" Data="{StaticResource IcSearch}"/>
+                      <TextBlock x:Name="BrowseLabel" Text="Procurar" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                  </Button>
+                </StackPanel>
+              </Grid>
+              <Border x:Name="PreviewBox" CornerRadius="12" Background="#0B0A0E" Padding="14,10" Margin="0,14,0,0">
+                <TextBlock x:Name="PreviewText" FontFamily="{StaticResource Mono}" FontSize="11" Foreground="#9F9EA8" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" LineHeight="17"/>
+              </Border>
+            </StackPanel>
+          </Border>
+          <WrapPanel x:Name="Recents" Margin="0,10,0,0"/>
+
+          <!-- model -->
+          <TextBlock Text="MODELO" Classes="section" Margin="2,10,0,6"/>
+          <UniformGrid x:Name="ModelGrid" Columns="4" Margin="-4,0,-4,0"/>
+          <Grid Margin="0,8,0,0">
+            <TextBox x:Name="ModelBox" Classes="field" FontFamily="{StaticResource Mono}" FontSize="12" AutomationProperties.Name="ID do modelo"/>
+            <TextBlock x:Name="ModelHint" Text="ou digite qualquer ID de modelo" FontSize="11" Foreground="#55535D" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0" IsHitTestVisible="False"/>
+          </Grid>
+
+          <!-- mode -->
+          <TextBlock Text="MODO DO PROMPT" Classes="section"/>
+          <Border CornerRadius="13" Background="#131217" BorderBrush="#2A2832" BorderThickness="1.5" Padding="4">
+            <UniformGrid Columns="2">
+              <RadioButton x:Name="ModeReplace" Classes="seg" GroupName="mode" Content="Substituir o padrão"/>
+              <RadioButton x:Name="ModeAppend" Classes="seg" GroupName="mode" Content="Adicionar ao padrão"/>
+            </UniformGrid>
+          </Border>
+          <TextBlock x:Name="ModeHint" FontSize="11.5" Foreground="#77757F" Margin="4,8,0,0" TextWrapping="Wrap"/>
+
+          <!-- working folder -->
+          <TextBlock Text="PASTA DE TRABALHO" Classes="section"/>
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBox x:Name="DirBox" Classes="field" AutomationProperties.Name="Pasta de trabalho"/>
+            <Button x:Name="BtnDir" Grid.Column="1" Classes="ghost" Margin="8,0,0,0" Padding="14,10" ToolTip.Tip="Escolher pasta" AutomationProperties.Name="Escolher pasta">
+              <StackPanel Orientation="Horizontal">
+                <Path Classes="ic" Data="{StaticResource IcFolder}"/>
+                <TextBlock x:Name="DirLabel" Text="Escolher" Margin="7,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+          </Grid>
+
+          <!-- command -->
+          <Grid Margin="0,18,0,8">
+            <TextBlock Text="COMANDO" Classes="section" Margin="2,0,0,0" VerticalAlignment="Center"/>
+            <Border HorizontalAlignment="Right" CornerRadius="10" Background="#241C10" BorderBrush="#5A4318" BorderThickness="1" Padding="11,6"
+                    ToolTip.Tip="O Claude roda sem pedir confirmação para comandos e edições">
+              <StackPanel Orientation="Horizontal">
+                <Path Classes="ic" Data="{StaticResource IcBolt}" Stroke="#F5B94A" Width="10" Height="10"/>
+                <TextBlock x:Name="BypassLabel" Text="Bypass permissions sempre ativo" FontSize="11" Foreground="#F5B94A" Margin="6,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+          </Grid>
+          <Border CornerRadius="14" Background="#0B0A0E" BorderBrush="#1F1D25" BorderThickness="1" Padding="16,12,8,12" Margin="0,0,0,6">
+            <Grid ColumnDefinitions="*,Auto">
+              <SelectableTextBlock x:Name="CmdText" FontFamily="{StaticResource Mono}" FontSize="11" Foreground="#A1A1AA" TextWrapping="Wrap" VerticalAlignment="Center" LineHeight="17"/>
+              <Button x:Name="BtnCopy" Grid.Column="1" Classes="ghost" Padding="10,8" Margin="8,0,0,0" VerticalAlignment="Top" ToolTip.Tip="Copiar comando" AutomationProperties.Name="Copiar comando">
+                <Path Classes="ic" Data="{StaticResource IcCopy}" Width="13" Height="13"/>
+              </Button>
+            </Grid>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- fixed footer -->
+      <StackPanel Grid.Row="2" Margin="28,14,28,22">
+        <Button x:Name="BtnLaunch" Classes="primary" ToolTip.Tip="Enter">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Abrir Claude" FontSize="16" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
+            <Path Classes="ic" Data="{StaticResource IcArrow}" Stroke="White" Width="16" Height="16" Margin="12,1,0,0"/>
+          </StackPanel>
+        </Button>
+        <TextBlock x:Name="FooterHint" FontSize="11" Foreground="#55535D" HorizontalAlignment="Center" Margin="0,12,0,0" TextTrimming="CharacterEllipsis"/>
+      </StackPanel>
+    </Grid>
+
+    <!-- toast -->
+    <Border x:Name="Toast" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="20,0,20,104"
+            CornerRadius="999" Padding="18,10" BorderThickness="1" Opacity="0" IsHitTestVisible="False">
+      <Border.Transitions>
+        <Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.2"/></Transitions>
+      </Border.Transitions>
+      <TextBlock x:Name="ToastText" AutomationProperties.LiveSetting="Polite" FontSize="12.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+    </Border>
+  </Grid>
+</Window>
