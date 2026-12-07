@@ -1,0 +1,55 @@
+name: Release
+
+# Push a tag such as v1.2.0 to build every platform and open a draft GitHub release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  windows-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet test
+      - run: scripts/package.sh "${GITHUB_REF_NAME#v}" win-x64 win-arm64 linux-x64 linux-arm64
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-linux
+          path: dist/*
+
+  macos:
+    # The .app bundle needs codesign and ditto, which only exist on macOS.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: scripts/package.sh "${GITHUB_REF_NAME#v}" osx-arm64 osx-x64
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: dist/*
+
+  release:
+    needs: [windows-linux, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        run: cd dist && sha256sum SyxPrompt-* > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --draft --generate-notes --title "SyxPrompt ${GITHUB_REF_NAME#v}"

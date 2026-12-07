@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SyxPrompt
+Comment=Abrir o Claude Code com o seu system prompt
+Exec=SyxPrompt %f
+Icon=syxprompt
+Terminal=false
+Categories=Development;
+MimeType=text/plain;text/markdown;
