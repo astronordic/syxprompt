@@ -9,7 +9,7 @@ First public release.
 ### Added
 
 - Windows, macOS and Linux support. The interface moved from WPF (.NET Framework 4.8, Windows only) to Avalonia 12 on .NET 10.
-- Terminal launch on macOS (Terminal.app or any app named in `Terminal`) and Linux (x-terminal-emulator, GNOME Terminal, Ptyxis, Konsole, Xfce Terminal, GNOME Console, kitty, Alacritty, WezTerm, foot, xterm).
+- Terminal launch on macOS (Terminal.app or any app named in `Terminal`) and Linux (GNOME Terminal, Ptyxis, Konsole, Xfce Terminal, GNOME Console, kitty, Alacritty, WezTerm, foot, x-terminal-emulator, xterm).
 - `⌘O` on macOS for browsing, and command previews in POSIX shell syntax on macOS and Linux.
 - Release packaging: single-file self-contained executables for Windows and Linux, an ad-hoc signed `.app` for macOS, and a tag-driven GitHub workflow with checksums.
 - Unit tests for command quoting, per-platform process arguments and settings, and an opt-in end-to-end launch test.

@@ -43,6 +43,9 @@ public class LaunchTests
         string script = Encoding.Unicode.GetString(Convert.FromBase64String(psi.ArgumentList[^1]));
         Assert.Contains("& 'C:\\bin\\claude.exe' --system-prompt-file '/tmp/it''s a prompt.md'", script);
 
+        var semi = Launch.StartInfo(Req with { WorkDir = @"C:\a;b" }, null, "wt", Os.Windows, _ => @"C:\wt.exe")!;
+        Assert.Equal(@"C:\a\;b", semi.ArgumentList[1]);
+
         var noWt = Launch.StartInfo(Req, null, "pwsh", Os.Windows, _ => @"C:\wt.exe")!;
         Assert.Equal("pwsh.exe", noWt.FileName);
         Assert.Equal("/tmp/my dir", noWt.WorkingDirectory);

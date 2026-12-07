@@ -42,7 +42,7 @@ If something is wrong, nothing launches and a red message appears at the bottom 
 |---|---|---|
 | Windows | Windows Terminal (`wt.exe`) running Windows PowerShell; plain PowerShell window when Windows Terminal is missing | `wt`, `powershell`, `pwsh` (PowerShell 7) |
 | macOS | Terminal.app, through a temporary `.command` script opened with `open -a` | any app that runs `.command` files, by name, such as `iTerm` |
-| Linux | first one found of `x-terminal-emulator`, `gnome-terminal`, `ptyxis`, `konsole`, `xfce4-terminal`, `kgx`, `kitty`, `alacritty`, `wezterm`, `foot`, `xterm` | any of those names, or another executable that accepts `-e program args…` |
+| Linux | first one found of `gnome-terminal`, `ptyxis`, `konsole`, `xfce4-terminal`, `kgx`, `kitty`, `alacritty`, `wezterm`, `foot`, `x-terminal-emulator`, `xterm` | any of those names, or another executable that accepts `-e program args…`. `x-terminal-emulator` is tried late because Debian's GNOME Terminal wrapper can re-split its arguments |
 
 On macOS the `open` approach needs no Automation permission. The temporary script lives in the system temp folder and deletes itself as soon as the terminal starts it.
 

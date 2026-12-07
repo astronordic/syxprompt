@@ -48,11 +48,12 @@ public static class Launch
         "exec \"${SHELL:-/bin/sh}\"\n";
 
     // Terminals and the arguments that make them run "program args..." on Linux.
+    // x-terminal-emulator comes late: Debian's gnome-terminal wrapper may re-split the -e arguments.
     static readonly (string Name, string[] Prefix)[] LinuxTerminals =
     [
-        ("x-terminal-emulator", ["-e"]), ("gnome-terminal", ["--"]), ("ptyxis", ["--"]), ("konsole", ["-e"]),
-        ("xfce4-terminal", ["-x"]), ("kgx", ["-e"]), ("kitty", []), ("alacritty", ["-e"]), ("wezterm", ["start", "--"]),
-        ("foot", []), ("xterm", ["-e"]),
+        ("gnome-terminal", ["--"]), ("ptyxis", ["--"]), ("konsole", ["-e"]), ("xfce4-terminal", ["-x"]), ("kgx", ["--"]),
+        ("kitty", []), ("alacritty", ["-e"]), ("wezterm", ["start", "--"]), ("foot", []), ("x-terminal-emulator", ["-e"]),
+        ("xterm", ["-e"]),
     ];
 
     /// <summary>Terminal process that runs the claude command. Returns null when no terminal is found.</summary>
@@ -72,7 +73,7 @@ public static class Launch
                 bool tryWt = terminal.Equals("auto", StringComparison.OrdinalIgnoreCase) || terminal.Equals("wt", StringComparison.OrdinalIgnoreCase);
                 string? wt = tryWt ? find("wt.exe") : null;
                 return wt != null
-                    ? Psi(wt, ["-d", r.WorkDir, shell, .. shellArgs])
+                    ? Psi(wt, ["-d", r.WorkDir.Replace(";", "\\;"), shell, .. shellArgs]) // wt splits commands on ";"
                     : Psi(shell, shellArgs, r.WorkDir);
             }
             case Os.MacOS:
