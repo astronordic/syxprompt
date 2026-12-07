@@ -1,0 +1,38 @@
+name: Bug report
+description: Something does not work as described in the README
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: SyxPrompt version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: input
+    id: os-details
+    attributes:
+      label: OS version and terminal
+      description: For example "Ubuntu 24.04, GNOME Terminal" or "Windows 11, Windows Terminal".
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Steps, what you expected, and what you saw (including any red message at the bottom of the window).
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Settings file (optional)
+      description: Contents of config.json; remove anything private.
+      render: json

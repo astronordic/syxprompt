@@ -16,6 +16,41 @@ claude --system-prompt-file '/home/me/prompts/reviewer.md' --model 'claude-opus-
 - **Claude Code users with several system prompts** (a reviewer, a tutor, a terse pair programmer) who switch between them and between models during the day.
 - **The person at the keyboard** is the only actor. SyxPrompt talks to nothing on the network; it only reads the prompt file, writes its own settings file and starts a terminal. Claude Code itself must already be installed and signed in.
 
+### 📥 Install
+
+You need Claude Code installed and signed in first, with the `claude` command working in a terminal. Then download the archive for your system from the [latest release](../../releases/latest):
+
+| System | File |
+|---|---|
+| Windows 10/11, Intel or AMD | `SyxPrompt-<version>-win-x64.zip` |
+| Windows on Arm | `SyxPrompt-<version>-win-arm64.zip` |
+| macOS, Apple Silicon (M1 and later) | `SyxPrompt-<version>-osx-arm64.zip` |
+| macOS, Intel | `SyxPrompt-<version>-osx-x64.zip` |
+| Linux, x86-64 | `SyxPrompt-<version>-linux-x64.tar.gz` |
+| Linux, Arm64 | `SyxPrompt-<version>-linux-arm64.tar.gz` |
+
+Nothing else is needed: each build carries its own .NET runtime. `SHA256SUMS.txt` in the release lists the checksums.
+
+**Windows.** Extract the zip and run `SyxPrompt.exe`; put it anywhere you like (for example `%LOCALAPPDATA%\Programs\SyxPrompt`) and pin it to Start. The first run may show SmartScreen: *More info → Run anyway*.
+
+**macOS.** Double-click the zip, drag `SyxPrompt.app` into Applications and open it. macOS blocks the first launch because the app is not notarized: open *System Settings → Privacy & Security* and click *Open Anyway*, or run once in Terminal:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/SyxPrompt.app
+```
+
+**Linux.** Extract and run `SyxPrompt/SyxPrompt`. To get a menu entry with the icon:
+
+```sh
+mkdir -p ~/.local/opt ~/.local/share/applications ~/.local/share/icons/hicolor/256x256/apps
+tar -xzf SyxPrompt-*-linux-x64.tar.gz -C ~/.local/opt
+cp ~/.local/opt/SyxPrompt/syxprompt.png ~/.local/share/icons/hicolor/256x256/apps/
+sed "s|^Exec=SyxPrompt|Exec=$HOME/.local/opt/SyxPrompt/SyxPrompt|" ~/.local/opt/SyxPrompt/syxprompt.desktop \
+  > ~/.local/share/applications/syxprompt.desktop
+```
+
+To update, replace the app or folder with the new version; your settings live elsewhere (see [Settings file](#️-settings-file)) and are kept.
+
 ### 🧭 Launching a session
 
 1. **Choose the prompt.** Drag a `.txt` or `.md` file onto the window, click the drop area, press `Ctrl+O` (`⌘O` on macOS) or click a recent-file chip. The card shows the file name, line count, size, folder and its first three non-empty lines.
