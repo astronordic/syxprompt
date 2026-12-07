@@ -221,7 +221,8 @@ SYXPROMPT_E2E=1 dotnet test                        # also opens a real terminal 
 What the checks verify:
 
 - **Unit tests** assert the exact `claude` arguments and the copy text per platform, run `ShQuote` output through `/bin/sh` with quotes, `$`, backticks, `;` and newlines, decode the Windows `-EncodedCommand` payload, check Windows Terminal and Linux terminal selection with fake lookups, run the POSIX launch script against a fake `claude` and check the folder and arguments it received, and cover settings defaults, round-trips, case-insensitive and commented files, and the corrupt-file backup.
-- **End-to-end test** calls `Launch.Start` with a fake `claude` and waits for it to write a marker file from inside the new terminal. It has passed on macOS with Terminal.app; it has not yet been run on Windows or Linux desktops.
+- **End-to-end test** calls `Launch.Start` with a fake `claude` and waits for it to write a marker file from inside the new terminal. It has passed on macOS with Terminal.app.
+- **Release 1.0.0 smoke checks:** the macOS arm64 `.app` was opened and inspected; the Linux arm64 build was run in a Debian 13 container under Xvfb, where pressing Enter opened xterm, ran a fake `claude` through `bash -lic` in a folder with a space, passed the expected arguments and saved the settings. The Windows builds and the macOS Intel build were produced and signed but not run.
 - **Not automated:** the window itself (layout, drag and drop, pickers, clipboard). Check those by hand on each platform before a release.
 
 ### 📦 Releases

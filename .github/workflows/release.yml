@@ -58,4 +58,7 @@ jobs:
       - name: Draft release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --notes-file notes.md --title "SyxPrompt ${GITHUB_REF_NAME#v}"
+        run: |
+          # A release published by hand (for example during an Actions outage) is left untouched.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then echo "Release exists, skipping"; exit 0; fi
+          gh release create "$GITHUB_REF_NAME" dist/* --draft --notes-file notes.md --title "SyxPrompt ${GITHUB_REF_NAME#v}"
