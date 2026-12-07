@@ -61,6 +61,9 @@ public class LaunchTests
         var custom = Launch.StartInfo(Req, null, "kitty", Os.Linux, n => n is "kitty" or "xterm" ? "/usr/bin/" + n : null)!;
         Assert.Equal(["sh", "-c"], custom.ArgumentList.Take(2));
 
+        var byPath = Launch.StartInfo(Req, null, "/opt/gnome-terminal", Os.Linux, n => n.StartsWith('/') ? n : null)!;
+        Assert.Equal(["--", "sh", "-c"], byPath.ArgumentList.Take(3));
+
         Assert.Null(Launch.StartInfo(Req, null, "auto", Os.Linux, _ => null));
     }
 
@@ -84,10 +87,16 @@ public class LaunchTests
         var req = Req with { WorkDir = dir };
         var psi = new ProcessStartInfo("/bin/sh", ["-c", Launch.ShellScript(req, fake)])
         {
+            RedirectStandardInput = true, // closed below, so the trailing interactive shell exits at once
             RedirectStandardOutput = true,
-            Environment = { ["SHELL"] = "/usr/bin/true" }, // the trailing interactive shell exits at once
+            RedirectStandardError = true,
+            Environment = { ["SHELL"] = "/bin/sh" },
         };
-        using (var p = Process.Start(psi)!) p.WaitForExit(10_000);
+        using (var p = Process.Start(psi)!)
+        {
+            p.StandardInput.Close();
+            Assert.True(p.WaitForExit(10_000));
+        }
 
         string[] lines = File.ReadAllLines(Path.Combine(dir, "out"));
         Assert.EndsWith(Path.GetFileName(dir), lines[0]); // pwd may resolve symlinks such as macOS /tmp -> /private/tmp

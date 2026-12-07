@@ -77,7 +77,7 @@ If something is wrong, nothing launches and a red message appears at the bottom 
 |---|---|---|
 | Windows | Windows Terminal (`wt.exe`) running Windows PowerShell; plain PowerShell window when Windows Terminal is missing | `wt`, `powershell`, `pwsh` (PowerShell 7) |
 | macOS | Terminal.app, through a temporary `.command` script opened with `open -a` | any app that runs `.command` files, by name, such as `iTerm` |
-| Linux | first one found of `gnome-terminal`, `ptyxis`, `konsole`, `xfce4-terminal`, `kgx`, `kitty`, `alacritty`, `wezterm`, `foot`, `x-terminal-emulator`, `xterm` | any of those names, or another executable that accepts `-e program args…`. `x-terminal-emulator` is tried late because Debian's GNOME Terminal wrapper can re-split its arguments |
+| Linux | first one found of `x-terminal-emulator` (the Debian/Ubuntu default), `gnome-terminal`, `ptyxis`, `konsole`, `xfce4-terminal`, `kgx`, `kitty`, `alacritty`, `wezterm`, `foot`, `xterm` | any of those names, or another executable (name or full path) that accepts `-e program args…` |
 
 On macOS the `open` approach needs no Automation permission. The temporary script lives in the system temp folder and deletes itself as soon as the terminal starts it.
 
@@ -167,7 +167,7 @@ The automated version of this case is [`tests/SyxPrompt.Tests`](tests/SyxPrompt.
 
 ### 🩺 Troubleshooting
 
-**Red banner *Claude Code não encontrado*.** SyxPrompt looks for `claude` (`claude.exe` or `claude.cmd` on Windows) on `PATH` and in `~/.local/bin`, `~/.claude/local`, `%APPDATA%\npm` (Windows), and `/opt/homebrew/bin`, `/usr/local/bin`, `~/.npm-global/bin` (macOS and Linux). Apps opened from the macOS Finder or Dock do not inherit your shell's `PATH`, which is why those folders are checked directly. Launching still works without a match: the terminal runs plain `claude` and your shell resolves it.
+**Red banner *Claude Code não encontrado*.** SyxPrompt looks for `claude` (`claude.exe`, `claude.ps1` or `claude.cmd` on Windows, in that order) on `PATH` and in `~/.local/bin`, `~/.claude/local`, `%APPDATA%\npm` (Windows), and `/opt/homebrew/bin`, `/usr/local/bin`, `~/.npm-global/bin` (macOS and Linux). Apps opened from the macOS Finder or Dock do not inherit your shell's `PATH`, which is why those folders are checked directly. Launching still works without a match: the terminal runs plain `claude` and your shell resolves it.
 
 **macOS says the app is damaged or from an unidentified developer.** Release builds are ad-hoc signed, not notarized. Move `SyxPrompt.app` to Applications, then either open *System Settings → Privacy & Security* and click *Open Anyway*, or run `xattr -dr com.apple.quarantine /Applications/SyxPrompt.app`.
 
@@ -191,7 +191,9 @@ Per platform, `Launch.Start` does:
 
 - **Windows:** builds a PowerShell script (`Set-Location -LiteralPath …; & 'claude' …`), passes it Base64-encoded with `-EncodedCommand` and `-NoExit`, inside `wt.exe -d <folder>` or directly in `powershell.exe`/`pwsh.exe`.
 - **macOS:** writes `$TMPDIR/syxprompt-<guid>.command` (mode `0700`) containing the POSIX script and runs `/usr/bin/open -a Terminal <file>`; if `open` exits non-zero within five seconds the error is shown and the file deleted.
-- **Linux:** runs `<terminal> <exec flag> sh -c '<script>'`. The script sets the window title, changes to the folder, runs claude, then `exec "$SHELL"` so the terminal stays usable.
+- **Linux:** runs `<terminal> <exec flag> sh -c '<script>'`.
+
+On macOS and Linux the script sets the window title, runs `cd <folder> && claude …` through `"$SHELL" -lic` so your login and shell startup files apply (nvm, Homebrew and similar PATH changes), then `exec "$SHELL"` so the terminal stays usable in the folder. On Windows, `claude.ps1` is preferred over `claude.cmd` because `cmd.exe` would interpret `&`, `|`, `^` and `%` in a prompt path.
 
 ### 🗺️ Repository map
 

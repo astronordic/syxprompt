@@ -41,18 +41,25 @@ public static class Launch
         $"Set-Location -LiteralPath {PsQuote(r.WorkDir)}\n" +
         (claude != null ? "& " + PsQuote(claude) : "claude") + " " + ClaudeArgs(r, Os.Windows);
 
-    /// <summary>POSIX script for macOS and Linux; keeps an interactive shell open after claude exits.</summary>
-    public static string ShellScript(LaunchRequest r, string? claude) =>
-        $"printf '\\033]0;%s\\007' {ShQuote(Title(r))}\n" +
-        $"cd {ShQuote(r.WorkDir)} && {(claude != null ? ShQuote(claude) : "claude")} {ClaudeArgs(r, Os.Linux)}\n" +
-        "exec \"${SHELL:-/bin/sh}\"\n";
+    /// <summary>
+    /// POSIX script for macOS and Linux. claude runs in the user's login shell so PATH additions such as nvm
+    /// or Homebrew apply, then an interactive shell stays open in the folder after claude exits.
+    /// </summary>
+    public static string ShellScript(LaunchRequest r, string? claude)
+    {
+        string run = $"cd {ShQuote(r.WorkDir)} && {(claude != null ? ShQuote(claude) : "claude")} {ClaudeArgs(r, Os.Linux)}";
+        return $"printf '\\033]0;%s\\007' {ShQuote(Title(r))}\n" +
+               $"cd {ShQuote(r.WorkDir)} && \"${{SHELL:-/bin/sh}}\" -lic {ShQuote(run)}\n" +
+               "exec \"${SHELL:-/bin/sh}\"\n";
+    }
 
     // Terminals and the arguments that make them run "program args..." on Linux.
-    // x-terminal-emulator comes late: Debian's gnome-terminal wrapper may re-split the -e arguments.
+    // x-terminal-emulator first: it is the terminal the user picked as the Debian/Ubuntu default.
     static readonly (string Name, string[] Prefix)[] LinuxTerminals =
     [
-        ("gnome-terminal", ["--"]), ("ptyxis", ["--"]), ("konsole", ["-e"]), ("xfce4-terminal", ["-x"]), ("kgx", ["--"]),
-        ("kitty", []), ("alacritty", ["-e"]), ("wezterm", ["start", "--"]), ("foot", []), ("x-terminal-emulator", ["-e"]),
+        ("x-terminal-emulator", ["-e"]), ("gnome-terminal", ["--"]), ("ptyxis", ["--"]), ("konsole", ["-e"]),
+        ("xfce4-terminal", ["-x"]), ("kgx", ["--"]), ("kitty", []), ("alacritty", ["-e"]), ("wezterm", ["start", "--"]),
+        ("foot", []),
         ("xterm", ["-e"]),
     ];
 
@@ -84,7 +91,7 @@ public static class Launch
             }
             default:
             {
-                var known = LinuxTerminals.FirstOrDefault(t => t.Name == terminal);
+                var known = LinuxTerminals.FirstOrDefault(t => t.Name == Path.GetFileName(terminal));
                 var candidates = terminal.Equals("auto", StringComparison.OrdinalIgnoreCase)
                     ? LinuxTerminals
                     : [(terminal, known.Name != null ? known.Prefix : ["-e"]), .. LinuxTerminals];
@@ -142,8 +149,9 @@ public static class Launch
         return null;
     }
 
+    // claude.ps1 before claude.cmd: cmd.exe would interpret & | ^ % in the prompt path.
     public static string? FindClaude(Os os) =>
-        Find(SearchDirs(os), os == Os.Windows ? ["claude.exe", "claude.cmd"] : ["claude"]);
+        Find(SearchDirs(os), os == Os.Windows ? ["claude.exe", "claude.ps1", "claude.cmd"] : ["claude"]);
 
     /// <summary>Opens a terminal running claude. Returns an error message, or null on success.</summary>
     public static string? Start(LaunchRequest r, string? claude, string terminal)
