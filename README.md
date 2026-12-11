@@ -1,6 +1,6 @@
-# ⚡ SyxPrompt
+# SyxPrompt
 
-SyxPrompt is a small desktop launcher for people who keep their own Claude Code system prompts in files. Pick a prompt file, a model and a working folder, press Enter, and a new terminal opens running Claude Code with that prompt, that model and permission prompts bypassed. It runs on Windows, macOS and Linux, and its interface is in Brazilian Portuguese.
+SyxPrompt is a small **desktop launcher** for people who keep their own Claude Code system prompts in files. Pick a prompt file, a model and a working folder, press Enter, and a new terminal opens running Claude Code with that prompt, that model and **permission prompts bypassed**. It runs on Windows, macOS and Linux, and its interface is in Brazilian Portuguese.
 
 Every click ends in the same command you could type yourself:
 
@@ -9,14 +9,14 @@ cd '/home/me/projects/api'
 claude --system-prompt-file '/home/me/prompts/reviewer.md' --model 'claude-opus-5-5' --dangerously-skip-permissions
 ```
 
-## 🧭 Project handbook
+## Project handbook
 
-### 👥 Who it is for
+### Who it is for
 
 - **Claude Code users with several system prompts** (a reviewer, a tutor, a terse pair programmer) who switch between them and between models during the day.
 - **The person at the keyboard** is the only actor. SyxPrompt talks to nothing on the network; it only reads the prompt file, writes its own settings file and starts a terminal. Claude Code itself must already be installed and signed in.
 
-### 📥 Install
+### Install
 
 You need Claude Code installed and signed in first, with the `claude` command working in a terminal. Then download the archive for your system from the [latest release](../../releases/latest):
 
@@ -49,20 +49,20 @@ sed "s|^Exec=SyxPrompt|Exec=$HOME/.local/opt/SyxPrompt/SyxPrompt|" ~/.local/opt/
   > ~/.local/share/applications/syxprompt.desktop
 ```
 
-To update, replace the app or folder with the new version; your settings live elsewhere (see [Settings file](#️-settings-file)) and are kept.
+To update, replace the app or folder with the new version; your settings live elsewhere (see [Settings file](#settings-file)) and are kept.
 
-### 🧭 Launching a session
+### Launching a session
 
 1. **Choose the prompt.** Drag a `.txt` or `.md` file onto the window, click the drop area, press `Ctrl+O` (`⌘O` on macOS) or click a recent-file chip. The card shows the file name, line count, size, folder and its first three non-empty lines.
 2. **Choose the model.** Click a model card (Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2) or type any model ID in the field below the cards. Typing an ID that matches a card highlights that card.
-3. **Choose the mode.** *Substituir o padrão* replaces Claude Code's built-in system prompt; *Adicionar ao padrão* appends yours to it (see [Prompt modes](#-prompt-modes)).
+3. **Choose the mode.** *Substituir o padrão* replaces Claude Code's built-in system prompt; *Adicionar ao padrão* appends yours to it (see [Prompt modes](#prompt-modes)).
 4. **Choose the working folder.** Type a path or click *Escolher* to pick one. Claude Code starts in this folder.
 5. **Check the command.** The *Comando* box always shows the exact `cd` and `claude` lines, quoted for your platform's shell. The copy button puts them on the clipboard as one line.
 6. **Press Enter or click *Abrir Claude*.** SyxPrompt validates the inputs, opens a terminal, saves your choices and closes. When Claude Code exits, the terminal stays open in the working folder.
 
 If something is wrong, nothing launches and a red message appears at the bottom of the window instead (for example *A pasta de trabalho não existe*).
 
-### 🧩 Features
+### Features
 
 - **Recent files:** the last six prompt files that still exist appear as one-click chips (up to ten are remembered).
 - **Editable model list:** the model cards come from the settings file, so you can rename, add or remove them.
@@ -71,7 +71,7 @@ If something is wrong, nothing launches and a red message appears at the bottom 
 - **Keyboard:** every control is reachable with Tab and has a visible focus state; Enter launches from anywhere except a focused button (so Enter still activates buttons).
 - **Remembers everything:** file, model, folder and mode are saved on each successful launch.
 
-### 🖥️ Terminals per platform
+### Terminals per platform
 
 | Platform | Default (`"Terminal": "auto"`) | Other values |
 |---|---|---|
@@ -81,20 +81,20 @@ If something is wrong, nothing launches and a red message appears at the bottom 
 
 On macOS the `open` approach needs no Automation permission. The temporary script lives in the system temp folder and deletes itself as soon as the terminal starts it.
 
-### ⚠️ About bypass permissions
+### About bypass permissions
 
 `--dangerously-skip-permissions` is always on: Claude Code runs commands and edits files **without asking for confirmation**. Only point SyxPrompt at folders and machines you trust. The orange *Bypass permissions sempre ativo* badge is there as a reminder.
 
-## 📚 Field reference
+## Field reference
 
-### 📋 Prompt modes
+### Prompt modes
 
 | Mode in the UI | Flag | Effect | Pick it when |
 |---|---|---|---|
 | Substituir o padrão (`replace`) | `--system-prompt-file` | Your file becomes the whole system prompt. Claude Code's built-in tool instructions are gone. | Your prompt is complete on its own. |
 | Adicionar ao padrão (`append`) | `--append-system-prompt-file` | Claude Code keeps its default prompt and adds your file at the end. | You want to add a persona or rules on top of normal Claude Code behavior. |
 
-### ⚙️ Settings file
+### Settings file
 
 | Platform | Location |
 |---|---|
@@ -127,13 +127,13 @@ On macOS the `open` approach needs no Automation permission. The temporary scrip
 | `Model` | any model ID | `claude-opus-5-5` |
 | `WorkDir` | absolute path | your home folder |
 | `Mode` | `replace` or `append` | `replace` (any other value also means `replace`) |
-| `Terminal` | see [Terminals per platform](#️-terminals-per-platform) | `auto` |
+| `Terminal` | see [Terminals per platform](#terminals-per-platform) | `auto` |
 | `Recent` | list of paths, newest first | empty |
 | `Models` | list of `{ "Name", "Id" }`; entries without `Id` are dropped | the four models above |
 
 Property names are case-insensitive, and `//` comments and trailing commas are accepted, so hand-edited files from the original Windows-only version still load. If the file cannot be parsed, SyxPrompt copies it to `config.json.bak`, starts with defaults and only overwrites the original on the next launch.
 
-### ⌨️ Shortcuts
+### Shortcuts
 
 | Key | Action |
 |---|---|
@@ -141,7 +141,7 @@ Property names are case-insensitive, and `//` comments and trailing commas are a
 | `Ctrl+O` / `⌘O` | Browse for a prompt file |
 | `Esc` | Close |
 
-### 🧪 Acceptance case
+### Acceptance case
 
 **Start:** Claude Code installed at `~/.local/bin/claude`; a file `~/prompts/it's mine.md` with three lines; an existing folder `~/work`.
 
@@ -165,7 +165,7 @@ Property names are case-insensitive, and `//` comments and trailing commas are a
 
 The automated version of this case is [`tests/SyxPrompt.Tests`](tests/SyxPrompt.Tests): unit tests cover the quoting and per-platform process arguments, and the opt-in end-to-end test opens a real terminal with a fake `claude`.
 
-### 🩺 Troubleshooting
+### Troubleshooting
 
 **Red banner *Claude Code não encontrado*.** SyxPrompt looks for `claude` (`claude.exe`, `claude.ps1` or `claude.cmd` on Windows, in that order) on `PATH` and in `~/.local/bin`, `~/.claude/local`, `%APPDATA%\npm` (Windows), and `/opt/homebrew/bin`, `/usr/local/bin`, `~/.npm-global/bin` (macOS and Linux). Apps opened from the macOS Finder or Dock do not inherit your shell's `PATH`, which is why those folders are checked directly. Launching still works without a match: the terminal runs plain `claude` and your shell resolves it.
 
@@ -177,9 +177,9 @@ The automated version of this case is [`tests/SyxPrompt.Tests`](tests/SyxPrompt.
 
 **Linux: *Procurar* or *Escolher* shows *Erro ao abrir seletor*.** File dialogs need the desktop's xdg-desktop-portal or GTK. Without them, drag the file onto the window and type the folder path.
 
-## 🛠️ Technical details
+## Technical details
 
-### 🏗️ Component boundaries
+### Component boundaries
 
 SyxPrompt is a .NET 10 app with an Avalonia 12 interface. Everything is in one process with three parts:
 
@@ -195,7 +195,7 @@ Per platform, `Launch.Start` does:
 
 On macOS and Linux the script sets the window title, runs `cd <folder> && claude …` through `"$SHELL" -lic` so your login and shell startup files apply (nvm, Homebrew and similar PATH changes), then `exec "$SHELL"` so the terminal stays usable in the folder. On Windows, `claude.ps1` is preferred over `claude.cmd` because `cmd.exe` would interpret `&`, `|`, `^` and `%` in a prompt path.
 
-### 🗺️ Repository map
+### Repository map
 
 | Path | What it answers |
 |---|---|
@@ -207,9 +207,9 @@ On macOS and Linux the script sets the window title, runs `cd <folder> && claude
 | [`.github/workflows/`](.github/workflows) | CI (tests on Ubuntu, Windows and macOS, plus a packaging smoke run) and tag-driven releases |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version |
 
-### 🧰 Build and verification
+### Build and verification
 
-Prerequisite: the .NET 10 SDK (pinned loosely in [`global.json`](global.json)). Nothing else is required; NuGet restores Avalonia.
+**Prerequisite:** the .NET 10 SDK (pinned loosely in [`global.json`](global.json)). Nothing else is required; NuGet restores Avalonia.
 
 ```sh
 dotnet run --project src/SyxPrompt                 # run from source
@@ -225,7 +225,7 @@ What the checks verify:
 - **Release 1.0.0 smoke checks:** the macOS arm64 `.app` was opened and inspected; the Linux arm64 build was run in a Debian 13 container under Xvfb, where pressing Enter opened xterm, ran a fake `claude` through `bash -lic` in a folder with a space, passed the expected arguments and saved the settings. The Windows builds and the macOS Intel build were produced and signed but not run.
 - **Not automated:** the window itself (layout, drag and drop, pickers, clipboard). Check those by hand on each platform before a release.
 
-### 📦 Releases
+### Releases
 
 ```sh
 scripts/package.sh 1.0.0                     # macOS host: osx-arm64, osx-x64
@@ -242,10 +242,10 @@ Builds are self-contained and trimmed, so users install no .NET runtime; each ar
 
 Pushing a tag such as `v1.0.0` runs [`release.yml`](.github/workflows/release.yml): tests, all six archives, a `SHA256SUMS.txt`, and a **draft** GitHub release to review and publish by hand. Bump `<Version>` in [`SyxPrompt.csproj`](src/SyxPrompt/SyxPrompt.csproj) and the changelog together with the tag.
 
-Supported systems follow .NET 10: Windows 10 and 11 (x64, Arm64), macOS 15 or later (Apple Silicon and Intel), and current Linux distributions such as Ubuntu 22.04+, Debian 13 and Fedora 43+ (x64, Arm64) with an X11 or XWayland session.
+**Supported systems** follow .NET 10: Windows 10 and 11 (x64, Arm64), macOS 15 or later (Apple Silicon and Intel), and current Linux distributions such as Ubuntu 22.04+, Debian 13 and Fedora 43+ (x64, Arm64) with an X11 or XWayland session.
 
-Known limits: binaries are not notarized (macOS) or Authenticode-signed (Windows); on macOS, dropping a file on the Dock icon or using *Open With* does not select it (only the command-line argument does).
+**Known limits:** binaries are not notarized (macOS) or Authenticode-signed (Windows); on macOS, dropping a file on the Dock icon or using *Open With* does not select it (only the command-line argument does).
 
-### 📄 License
+### License
 
 [MIT](LICENSE)
